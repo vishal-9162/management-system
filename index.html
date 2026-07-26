@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link data-mgx-overview="icon" rel="icon" href="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/DefaultAppLogo.png" />
+    <title data-mgx-overview="title">Future Point Admission</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta data-mgx-overview="description" name="description" content="Register students easily with Future Point — manage enrollment, academic info, and records in one place." />
+    <meta data-mgx-overview="og:title" property="og:title" content="Future Point Admission" />
+    <meta data-mgx-overview="og:description" property="og:description" content="Register students easily with Future Point — manage enrollment, academic info, and records in one place." />
+    <meta data-mgx-overview="og:image" property="og:image" content="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/DefaultAppLogo.png" />
+    <meta data-mgx-overview="twitter:title" name="twitter:title" content="Future Point Admission" />
+    <meta data-mgx-overview="twitter:description" name="twitter:description" content="Register students easily with Future Point — manage enrollment, academic info, and records in one place." />
+    <meta data-mgx-overview="twitter:image" name="twitter:image" content="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/DefaultAppLogo.png" />
+</head>
+
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-steps">
+            <div class="step active" data-step="1"><span>1</span><small>Student</small></div>
+            <div class="step" data-step="2"><span>2</span><small>Academic</small></div>
+            <div class="step" data-step="3"><span>3</span><small>Parents</small></div>
+            <div class="step" data-step="4"><span>4</span><small>Address</small></div>
+            <div class="step" data-step="5"><span>5</span><small>Contact</small></div>
+            <div class="step" data-step="6"><span>6</span><small>Submit</small></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="form-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="header-text">
+                    <h1>FUTURE POINT</h1>
+                    <p class="tagline">Student Registration Form</p>
+                    <div class="header-line"></div>
+                </div>
+            </div>
+            <p class="academic-year"><i class="fas fa-calendar-alt"></i> Academic Year 2026–2027</p>
+        </header>
+
+        <!-- Registration Form -->
+        <form id="registrationForm" autocomplete="off">
+
+            <!-- Section 1: Student Information -->
+            <section class="form-section" id="section1">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h2>Student Information</h2>
+                </div>
+                <div class="section-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="admissionNo"><i class="fas fa-hashtag"></i> Admission No.</label>
+                            <input type="text" id="admissionNo" readonly class="readonly-field">
+                            <small class="hint">Auto-generated</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="admissionDate"><i class="fas fa-calendar"></i> Admission Date <span class="required">*</span></label>
+                            <input type="date" id="admissionDate" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="studentName"><i class="fas fa-user"></i> Student Full Name <span class="required">*</span></label>
+                            <input type="text" id="studentName" placeholder="Enter student's full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-camera"></i> Student Photo</label>
+                            <div class="photo-upload" id="photoUpload">
+                                <div class="photo-preview" id="photoPreview">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Click to upload</span>
+                                </div>
+                                <input type="file" id="studentPhoto" accept="image/*" hidden>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender"><i class="fas fa-venus-mars"></i> Gender <span class="required">*</span></label>
+                            <select id="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob"><i class="fas fa-birthday-cake"></i> Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age"><i class="fas fa-hourglass-half"></i> Age</label>
+                            <input type="text" id="age" readonly class="readonly-field" placeholder="Auto calculated">
+                        </div>
+                        <div class="form-group">
+                            <label for="aadhaar"><i class="fas fa-id-card"></i> Aadhaar Number</label>
+                            <input type="text" id="aadhaar" placeholder="XXXX XXXX XXXX" maxlength="14">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Academic Information -->
+            <section class="form-section" id="section2">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-book-open"></i></div>
+                    <h2>Academic Information</h2>
+                </div>
+                <div class="section-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="selectClass"><i class="fas fa-chalkboard"></i> Select Class <span class="required">*</span></label>
+                            <select id="selectClass" required>
+                                <option value="">Select Class</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selectSection"><i class="fas fa-layer-group"></i> Select Section <span class="required">*</span></label>
+                            <select id="selectSection" required>
+                                <option value="">Select Section</option>
+                                <option value="A">Section A</option>
+                                <option value="B">Section B</option>
+                                <option value="C">Section C</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="schoolTiming"><i class="fas fa-clock"></i> School Timing / Batch</label>
+                            <select id="schoolTiming">
+                                <option value="">Select Timing</option>
+                                <option value="07:30 AM – 01:00 PM">07:30 AM – 01:00 PM (Morning Batch)</option>
+                                <option value="08:00 AM – 02:00 PM">08:00 AM – 02:00 PM (Regular Batch)</option>
+                                <option value="09:00 AM – 03:00 PM">09:00 AM – 03:00 PM (Afternoon Batch)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stream Selection (for Class 11 & 12) -->
+                    <div class="stream-selection" id="streamSelection" style="display:none;">
+                        <h3><i class="fas fa-route"></i> Select Stream</h3>
+                        <div class="stream-options">
+                            <label class="stream-card">
+                                <input type="radio" name="stream" value="Science">
+                                <div class="stream-content">
+                                    <i class="fas fa-flask"></i>
+                                    <span>Science</span>
+                                </div>
+                            </label>
+                            <label class="stream-card">
+                                <input type="radio" name="stream" value="Commerce">
+                                <div class="stream-content">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Commerce</span>
+                                </div>
+                            </label>
+                            <label class="stream-card">
+                                <input type="radio" name="stream" value="Arts">
+                                <div class="stream-content">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Arts</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Subjects Display -->
+                    <div class="subjects-container" id="subjectsContainer" style="display:none;">
+                        <h3><i class="fas fa-book"></i> Subjects for <span id="classLabel"></span></h3>
+                        <div class="subjects-grid" id="subjectsGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Parent Information -->
+            <section class="form-section" id="section3">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-users"></i></div>
+                    <h2>Parent / Guardian Information</h2>
+                </div>
+                <div class="section-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fatherName"><i class="fas fa-male"></i> Father's Name <span class="required">*</span></label>
+                            <input type="text" id="fatherName" placeholder="Enter father's name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherOccupation"><i class="fas fa-briefcase"></i> Father's Occupation</label>
+                            <input type="text" id="fatherOccupation" placeholder="Enter occupation">
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherMobile"><i class="fas fa-phone"></i> Father's Mobile <span class="required">*</span></label>
+                            <input type="tel" id="fatherMobile" placeholder="10-digit mobile number" maxlength="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherName"><i class="fas fa-female"></i> Mother's Name <span class="required">*</span></label>
+                            <input type="text" id="motherName" placeholder="Enter mother's name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherMobile"><i class="fas fa-phone"></i> Mother's Mobile</label>
+                            <input type="tel" id="motherMobile" placeholder="10-digit mobile number" maxlength="10">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Address -->
+            <section class="form-section" id="section4">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h2>Address Details</h2>
+                </div>
+                <div class="section-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="village"><i class="fas fa-city"></i> Village / City <span class="required">*</span></label>
+                            <input type="text" id="village" placeholder="Enter village or city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="district"><i class="fas fa-map"></i> District <span class="required">*</span></label>
+                            <input type="text" id="district" placeholder="Enter district" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state"><i class="fas fa-flag"></i> State <span class="required">*</span></label>
+                            <input type="text" id="state" placeholder="Enter state" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pinCode"><i class="fas fa-map-pin"></i> PIN Code <span class="required">*</span></label>
+                            <input type="text" id="pinCode" placeholder="6-digit PIN code" maxlength="6" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="fullAddress"><i class="fas fa-home"></i> Full Address</label>
+                            <textarea id="fullAddress" rows="3" placeholder="Enter complete address"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Contact Information -->
+            <section class="form-section" id="section5">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-address-book"></i></div>
+                    <h2>Contact Information</h2>
+                </div>
+                <div class="section-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentMobile"><i class="fas fa-mobile-alt"></i> Student Mobile Number</label>
+                            <input type="tel" id="studentMobile" placeholder="10-digit mobile number" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+                            <input type="tel" id="whatsapp" placeholder="WhatsApp number" maxlength="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" placeholder="example@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="emergencyMobile"><i class="fas fa-phone-volume"></i> Emergency Contact <span class="required">*</span></label>
+                            <input type="tel" id="emergencyMobile" placeholder="Emergency mobile number" maxlength="10" required>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Declaration & Submit -->
+            <section class="form-section" id="section6">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-file-signature"></i></div>
+                    <h2>Declaration & Submit</h2>
+                </div>
+                <div class="section-body">
+                    <div class="declaration-box">
+                        <label class="declaration-label">
+                            <input type="checkbox" id="declaration" required>
+                            <span class="checkmark"></span>
+                            <span class="declaration-text">
+                                I hereby declare that all the information provided above is true and correct to the best of my knowledge. I understand that any false information may lead to cancellation of admission.
+                            </span>
+                        </label>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Submit Registration</span>
+                            <div class="btn-shine"></div>
+                        </button>
+                        <button type="button" class="btn-reset" id="resetBtn">
+                            <i class="fas fa-redo-alt"></i>
+                            <span>Reset Form</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="success-animation">
+                <div class="checkmark-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="confetti" id="confetti"></div>
+            </div>
+            <h2>Registration Successful! 🎉</h2>
+            <p>Student has been registered successfully.</p>
+            <p class="admission-info" id="modalAdmissionInfo"></p>
+            <button class="btn-close-modal" id="closeModal">
+                <i class="fas fa-thumbs-up"></i> Great!
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <p>Submitting Registration...</p>
+        </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "future-point-admission",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "serve . -l 3000",
+    "check": "node --check script.js && node --check google-apps-script.js"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
